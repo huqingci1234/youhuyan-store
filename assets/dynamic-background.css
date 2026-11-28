@@ -1,90 +1,84 @@
-/* 尤湖沿商城：全屏柔和渐变 + 半透明毛玻璃卡片 */
+/* 尤湖沿商城：上方清晰内容，下方柔和彩色动态背景；不使用毛玻璃 */
 :root {
   color-scheme: dark;
 }
+
 html, body {
   min-height: 100%;
   margin: 0;
-  background: #10182b !important;
+  background: #101a32 !important;
 }
+
 body {
   min-height: 100vh;
   position: relative;
   isolation: isolate;
+  padding-bottom: 76px;
+  box-sizing: border-box;
   color: #f3f6ff;
-  background: transparent !important;
-  background-attachment: scroll !important;
+  background: linear-gradient(180deg, #101a32 0%, #111d35 58%, #14233b 100%) !important;
   -webkit-font-smoothing: antialiased;
 }
 
-/* 全屏环境色：蓝紫为主，少量青绿与柔粉，缓慢移动 */
+/* 只让页面下方出现蓝、青绿、粉紫色柔光，缓慢流动 */
 body::before {
   content: "";
   position: fixed;
-  inset: -18%;
-  z-index: -1;
+  z-index: 0;
   pointer-events: none;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: clamp(190px, 29vh, 310px);
   background:
-    radial-gradient(ellipse at 18% 22%, rgba(55, 126, 230, .42), transparent 42%),
-    radial-gradient(ellipse at 82% 24%, rgba(153, 91, 210, .30), transparent 40%),
-    radial-gradient(ellipse at 58% 82%, rgba(38, 184, 160, .22), transparent 43%),
-    radial-gradient(ellipse at 92% 88%, rgba(232, 105, 166, .19), transparent 38%),
-    linear-gradient(135deg, #0c1428 0%, #14213a 48%, #17172f 100%);
-  background-size: 145% 145%;
-  animation: ambientDrift 32s ease-in-out infinite alternate;
+    radial-gradient(ellipse at 12% 100%, rgba(40, 135, 255, .62), transparent 58%),
+    radial-gradient(ellipse at 48% 100%, rgba(34, 210, 171, .48), transparent 57%),
+    radial-gradient(ellipse at 86% 100%, rgba(236, 105, 190, .48), transparent 58%),
+    linear-gradient(110deg, rgba(19, 49, 91, .95), rgba(20, 73, 79, .92) 48%, rgba(71, 39, 83, .94));
+  background-size: 180% 180%;
+  background-position: 0% 50%;
+  animation: lowerColorFlow 26s ease-in-out infinite alternate;
 }
 
-/* 轻微柔光，避免底部出现一条突兀的色带 */
+/* 页面最底部署名；固定在彩色背景区域下沿 */
 body::after {
-  content: "";
+  content: "尤湖沿科技提供技术与支持  ·  与 ChatGPT 联合提供技术与支持";
   position: fixed;
-  inset: 0;
-  z-index: -1;
+  z-index: 2;
+  left: 12px;
+  right: 12px;
+  bottom: max(12px, env(safe-area-inset-bottom));
   pointer-events: none;
-  background: linear-gradient(180deg, rgba(5, 12, 27, .04), rgba(5, 12, 27, .20));
+  color: rgba(255, 255, 255, .94);
+  font-size: 12px;
+  line-height: 1.6;
+  letter-spacing: .04em;
+  text-align: center;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, .35);
 }
 
-/* 页面内容保持在背景上方 */
+/* 内容在背景上方，文字稳定清晰；不再套毛玻璃 */
 body > * {
   position: relative;
-  z-index: 0;
+  z-index: 1;
 }
 
-/* 常见内容卡片采用毛玻璃：半透明、细边框、柔和阴影 */
-:is(header, nav, section, article, aside,
-    [class*="card"], [class*="panel"], [class*="package"],
-    [class*="product"], [class*="plan"], [class*="modal"],
-    [class*="dialog"], [class*="box"], [class*="item"]) {
-  -webkit-backdrop-filter: blur(18px) saturate(135%);
-  backdrop-filter: blur(18px) saturate(135%);
-}
-
-/* 卡片本身使用轻薄玻璃质感，不强行改变按钮和表单布局 */
-:is(section, article, aside,
-    [class*="card"], [class*="panel"], [class*="package"],
-    [class*="product"], [class*="plan"], [class*="modal"],
-    [class*="dialog"], [class*="box"], [class*="item"]) {
-  background-color: rgba(225, 235, 255, .075);
-  border: 1px solid rgba(220, 235, 255, .16);
-  box-shadow: 0 12px 34px rgba(0, 0, 0, .16), inset 0 1px 0 rgba(255, 255, 255, .09);
-  border-radius: 18px;
-}
-
-/* 标题和正文清晰稳定，不做闪烁、跳动 */
 body * {
-  text-shadow: none !important;
+  text-shadow: none;
   animation: none;
 }
-body::before {
-  animation: ambientDrift 32s ease-in-out infinite alternate;
-}
 
-@keyframes ambientDrift {
-  0% { transform: translate3d(-1.2%, -0.8%, 0) scale(1); }
-  50% { transform: translate3d(1.0%, 0.8%, 0) scale(1.035); }
-  100% { transform: translate3d(-.5%, 1.2%, 0) scale(1.015); }
+@keyframes lowerColorFlow {
+  0% { background-position: 0% 45%; transform: translateX(-1.5%) scale(1); }
+  50% { background-position: 55% 55%; transform: translateX(1%) scale(1.025); }
+  100% { background-position: 100% 48%; transform: translateX(-.5%) scale(1.01); }
 }
 
 @media (prefers-reduced-motion: reduce) {
   body::before { animation: none; }
+}
+
+@media (max-width: 600px) {
+  body { padding-bottom: 82px; }
+  body::after { font-size: 10px; letter-spacing: 0; }
 }
