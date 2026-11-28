@@ -11,7 +11,7 @@ body {
   min-height: 100vh;
   position: relative;
   isolation: isolate;
-  padding-bottom: 82px !important;
+  padding-bottom: 28px !important;
   box-sizing: border-box;
   color: #f3f6ff;
   background: linear-gradient(180deg, #101a32 0%, #111d35 58%, #14233b 100%) !important;
@@ -19,26 +19,11 @@ body {
   overflow-x: hidden;
 }
 
-/* 彻底停用旧山水轮播、旧光球和网格背景 */
+/* 停用旧山水轮播、旧光球和网格背景 */
 #scenic-carousel, .orb, .orb-two { display: none !important; }
-body::after {
-  content: "尤湖沿科技提供技术与支持  ·  与 ChatGPT 联合提供技术与支持";
-  position: fixed;
-  z-index: 20;
-  left: 12px;
-  right: 12px;
-  bottom: max(12px, env(safe-area-inset-bottom));
-  pointer-events: none;
-  color: rgba(255,255,255,.96);
-  font-size: 12px;
-  line-height: 1.6;
-  letter-spacing: .025em;
-  text-align: center;
-  text-shadow: 0 1px 5px rgba(0,0,0,.35);
-  opacity: 1;
-  background: none !important;
-  background-image: none !important;
-}
+
+/* 不再用伪元素额外生成署名，署名只保留在页面真实 footer */
+body::after { content: none !important; display: none !important; }
 
 /* 页面底部蓝、青绿、粉紫色柔和流动色彩 */
 body::before {
@@ -72,6 +57,21 @@ main .top, main .panel, main .product, main .contact {
 }
 main .top::before { display: none !important; }
 
+/* 页面真实 footer 在内容末尾显示，文字不闪烁 */
+main .footer {
+  position: relative;
+  z-index: 2;
+  margin: 28px auto 0 !important;
+  padding: 14px 12px max(14px, env(safe-area-inset-bottom));
+  text-align: center;
+  color: rgba(255,255,255,.92) !important;
+  font-size: 12px;
+  line-height: 1.7;
+  letter-spacing: .025em;
+  text-shadow: 0 1px 5px rgba(0,0,0,.35);
+  background: transparent !important;
+}
+
 /* 文字和图标不闪烁、不跳动；仅保留下方背景动画 */
 body * { animation: none !important; }
 body *::before, body *::after { animation: none !important; }
@@ -87,6 +87,6 @@ body::before { animation: lowerColorFlow 24s ease-in-out infinite alternate !imp
   body::before { animation: none !important; }
 }
 @media (max-width: 600px) {
-  body { padding-bottom: 88px !important; }
-  body::after { font-size: 10px; letter-spacing: 0; }
+  body { padding-bottom: 20px !important; }
+  main .footer { font-size: 11px; letter-spacing: 0; }
 }
