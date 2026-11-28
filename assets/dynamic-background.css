@@ -1,7 +1,7 @@
-/* 尤湖沿商城：上方清晰文字区 + 下方独立动态视觉区 */
+/* 尤湖沿商城：清晰文字 + 蓝绿粉柔和流动渐变；不使用风景图或闪烁文字 */
 html {
   min-height: 100%;
-  background: #0b1428;
+  background: #101a32;
 }
 body {
   min-height: 100vh;
@@ -9,11 +9,17 @@ body {
   position: relative;
   isolation: isolate;
   color: #edf3ff;
-  background: linear-gradient(180deg, #0b1428 0%, #101b31 66%, #101a30 100%) !important;
+  background: linear-gradient(180deg, #101a32 0%, #111d35 68%, #12233a 100%) !important;
   background-attachment: scroll !important;
 }
 
-/* 下方动态区域：只在页面底部活动，不覆盖上方文字 */
+/* 关闭页面文字和组件原有的闪烁、跳动动画；底部背景动画单独保留 */
+body * {
+  animation: none !important;
+  text-shadow: none !important;
+}
+
+/* 纯色渐变动态背景：蓝、绿、粉缓慢流动，不包含山川、水面或图片 */
 body::after {
   content: "";
   position: fixed;
@@ -22,26 +28,28 @@ body::after {
   left: 0;
   right: 0;
   bottom: 0;
-  height: 30vh;
-  min-height: 170px;
-  max-height: 300px;
-  border-top: 1px solid rgba(107, 164, 255, .18);
+  height: 32vh;
+  min-height: 190px;
+  max-height: 320px;
+  border-top: 1px solid rgba(170, 205, 255, .14);
   background:
-    radial-gradient(ellipse at 18% 100%, rgba(34, 211, 238, .26), transparent 54%),
-    radial-gradient(ellipse at 78% 100%, rgba(129, 104, 255, .28), transparent 56%),
-    linear-gradient(110deg, #10284a 0%, #142b50 38%, #20204a 72%, #10284a 100%);
-  background-size: 150% 150%;
-  animation: lowerGlow 18s ease-in-out infinite alternate;
+    radial-gradient(ellipse at 16% 100%, rgba(40, 150, 255, .48), transparent 58%),
+    radial-gradient(ellipse at 52% 100%, rgba(48, 220, 164, .34), transparent 58%),
+    radial-gradient(ellipse at 88% 100%, rgba(255, 115, 190, .40), transparent 58%),
+    linear-gradient(115deg, #142b50 0%, #153b4b 48%, #38264b 100%);
+  background-size: 180% 180%;
+  animation: colorFlow 24s ease-in-out infinite alternate;
 }
 
-/* 保证文字和商城内容始终位于动态效果上方 */
+/* 页面文字和卡片始终清晰显示在动态背景前面 */
 body > * {
   position: relative;
   z-index: 1;
 }
 
-@keyframes lowerGlow {
+@keyframes colorFlow {
   0% { background-position: 0% 50%; }
+  50% { background-position: 55% 50%; }
   100% { background-position: 100% 50%; }
 }
 
