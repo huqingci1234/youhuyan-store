@@ -1,97 +1,83 @@
-/* 尤湖沿商城背景：统一覆盖首页旧内联背景，避免旧山水/网格/模糊效果残留 */
-:root { color-scheme: dark; }
-
-html, body {
-  min-height: 100% !important;
-  margin: 0 !important;
-  background: #102b4b !important;
+/* 尤湖沿商城背景控制区：以后改颜色只需修改这里 */
+:root {
+  color-scheme: dark;
+  --bg-base: #101a32;
+  --bg-blue: rgba(45, 132, 255, .82);
+  --bg-teal: rgba(35, 210, 176, .72);
+  --bg-purple: rgba(157, 91, 225, .68);
+  --bg-pink: rgba(245, 105, 180, .66);
+  --bg-flow-speed: 26s;
+  --bg-sweep-speed: 11s;
 }
 
+html, body {
+  min-height: 100%;
+  margin: 0;
+  background: var(--bg-base) !important;
+}
 body {
-  min-height: 100vh !important;
-  position: relative !important;
-  isolation: isolate !important;
+  min-height: 100vh;
+  position: relative;
+  isolation: isolate;
   padding-bottom: 28px !important;
-  box-sizing: border-box !important;
-  color: #f3f7ff !important;
-  overflow-x: hidden !important;
+  box-sizing: border-box;
+  color: #f3f6ff;
+  overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
 }
 
-/* 旧风景轮播、光球和旧网格全部停用 */
-#scenic-carousel, .orb, .orb-two { display: none !important; }
-
-/* 多色渐变覆盖旧内联 body:before，铺满整个页面视口 */
+/* 多色渐变铺满整个视口，缓慢交融流动 */
 body::before {
-  content: "" !important;
-  display: block !important;
-  position: fixed !important;
-  inset: -22% !important;
-  z-index: 0 !important;
-  pointer-events: none !important;
-  opacity: 1 !important;
+  content: "";
+  position: fixed;
+  z-index: 0;
+  inset: -18%;
+  pointer-events: none;
   background:
-    radial-gradient(ellipse at 18% 20%, rgba(36,139,255,.88) 0%, transparent 48%),
-    radial-gradient(ellipse at 82% 18%, rgba(27,211,184,.78) 0%, transparent 46%),
-    radial-gradient(ellipse at 78% 82%, rgba(203,84,218,.76) 0%, transparent 48%),
-    radial-gradient(ellipse at 18% 78%, rgba(49,187,218,.78) 0%, transparent 48%),
-    linear-gradient(125deg, #12345f 0%, #14566a 42%, #442d68 76%, #173c68 100%) !important;
-  background-size: 155% 155%, 160% 160%, 155% 155%, 160% 160%, 200% 200% !important;
-  background-position: 0% 0%, 100% 0%, 100% 100%, 0% 100%, 0% 50% !important;
-  animation: yhColorFlow 24s ease-in-out infinite alternate !important;
+    radial-gradient(ellipse at 16% 22%, var(--bg-blue), transparent 48%),
+    radial-gradient(ellipse at 82% 18%, var(--bg-teal), transparent 46%),
+    radial-gradient(ellipse at 78% 82%, var(--bg-purple), transparent 49%),
+    radial-gradient(ellipse at 18% 78%, var(--bg-pink), transparent 48%),
+    linear-gradient(125deg, #102d52, #15505a 48%, #39284f 100%);
+  background-size: 160% 160%, 160% 160%, 160% 160%, 160% 160%, 200% 200%;
+  background-position: 0% 0%, 100% 0%, 100% 100%, 0% 100%, 0% 50%;
+  animation: yhColorFlow var(--bg-flow-speed) ease-in-out infinite alternate;
   transform: translateZ(0);
 }
 
-/* 单独的斜向扫光层，覆盖旧网格伪元素 */
+/* 独立斜向扫光层 */
 body::after {
-  content: "" !important;
-  display: block !important;
-  position: fixed !important;
-  inset: -35% -70% !important;
-  z-index: 0 !important;
-  pointer-events: none !important;
-  opacity: 0 !important;
-  background: linear-gradient(
-    112deg,
-    transparent 43%,
-    rgba(255,255,255,0) 47%,
-    rgba(255,255,255,.06) 49%,
-    rgba(255,255,255,.24) 50%,
-    rgba(170,240,255,.12) 51%,
-    rgba(255,255,255,0) 54%,
-    transparent 58%
-  ) !important;
-  transform: translate3d(-80%,0,0) rotate(-7deg) !important;
-  animation: yhLightSweep 10s ease-in-out infinite !important;
+  content: "";
+  position: fixed;
+  z-index: 0;
+  inset: -35% -70%;
+  pointer-events: none;
+  opacity: 0;
+  background: linear-gradient(112deg, transparent 43%, rgba(255,255,255,0) 47%, rgba(255,255,255,.07) 49%, rgba(255,255,255,.23) 50%, rgba(180,240,255,.12) 51%, rgba(255,255,255,0) 54%, transparent 58%);
+  transform: translate3d(-82%,0,0) rotate(-7deg);
+  animation: yhLightSweep var(--bg-sweep-speed) ease-in-out infinite;
 }
 
-/* 内容整体高于背景；文字不透明、不模糊 */
-main.wrap {
-  position: relative !important;
-  z-index: 1 !important;
-}
-main .top,
-main .panel,
-main .contact {
+/* 内容清晰显示在背景上，不使用毛玻璃 */
+main.wrap { position: relative; z-index: 1; }
+main .top, main .panel, main .contact {
   -webkit-backdrop-filter: none !important;
   backdrop-filter: none !important;
   box-shadow: none !important;
-  background: rgba(8,24,48,.12) !important;
-  border-color: rgba(255,255,255,.16) !important;
+  background: rgba(8,24,46,.16) !important;
+  border-color: rgba(255,255,255,.15) !important;
 }
 main .top { background: transparent !important; border-color: transparent !important; }
 main .top::before { display: none !important; }
-
-/* 商品卡片保留清楚的深色对比，不做玻璃模糊 */
 main .product {
   -webkit-backdrop-filter: none !important;
   backdrop-filter: none !important;
-  background: rgba(8,20,42,.82) !important;
+  background: rgba(8,20,42,.84) !important;
   border-color: rgba(255,255,255,.16) !important;
-  box-shadow: 0 12px 34px rgba(3,10,28,.18) !important;
+  box-shadow: 0 12px 34px rgba(3,10,28,.2) !important;
 }
 
-/* 原页面真实 footer 保持在文档末尾 */
+/* 原有署名保留在页面内容末尾 */
 main .footer {
   position: relative !important;
   z-index: 2 !important;
@@ -106,33 +92,19 @@ main .footer {
   background: transparent !important;
 }
 
-/* 关闭页面文字和图标旧动画，仅保留背景动画 */
-main * { animation: none !important; }
-main *::before, main *::after { animation: none !important; }
-
 @keyframes yhColorFlow {
-  0% {
-    background-position: 0% 0%, 100% 0%, 100% 100%, 0% 100%, 0% 50%;
-    transform: translate3d(-1.5%,0,0) scale(1);
-  }
-  50% {
-    background-position: 35% 55%, 65% 25%, 70% 75%, 25% 60%, 55% 45%;
-    transform: translate3d(1%,.5%,0) scale(1.035);
-  }
-  100% {
-    background-position: 70% 30%, 15% 65%, 25% 20%, 80% 35%, 100% 55%;
-    transform: translate3d(-.5%,-.5%,0) scale(1.02);
-  }
+  0% { background-position: 0% 0%, 100% 0%, 100% 100%, 0% 100%, 0% 50%; transform: translate3d(-1.5%,0,0) scale(1); }
+  50% { background-position: 35% 55%, 65% 25%, 70% 75%, 25% 60%, 55% 45%; transform: translate3d(1%,.5%,0) scale(1.035); }
+  100% { background-position: 70% 30%, 15% 65%, 25% 20%, 80% 35%, 100% 55%; transform: translate3d(-.5%,-.5%,0) scale(1.02); }
 }
 @keyframes yhLightSweep {
-  0%, 10% { transform: translate3d(-82%,0,0) rotate(-7deg) !important; opacity: 0 !important; }
-  22% { opacity: .95 !important; }
-  58% { transform: translate3d(82%,0,0) rotate(-7deg) !important; opacity: .5 !important; }
-  72%, 100% { transform: translate3d(82%,0,0) rotate(-7deg) !important; opacity: 0 !important; }
+  0%, 10% { transform: translate3d(-82%,0,0) rotate(-7deg); opacity: 0; }
+  22% { opacity: .95; }
+  58% { transform: translate3d(82%,0,0) rotate(-7deg); opacity: .5; }
+  72%, 100% { transform: translate3d(82%,0,0) rotate(-7deg); opacity: 0; }
 }
-
 @media (prefers-reduced-motion: reduce) {
-  body::before, body::after { animation: none !important; }
+  body::before, body::after { animation: none; }
 }
 @media (max-width: 600px) {
   body { padding-bottom: 20px !important; }
