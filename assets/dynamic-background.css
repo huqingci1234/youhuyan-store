@@ -1,24 +1,50 @@
-/* 尤湖沿商城：轻量静态背景（无动态粒子、无磨砂模糊） */
-html, body {
+/* 尤湖沿商城：上方清晰文字区 + 下方独立动态视觉区 */
+html {
   min-height: 100%;
-  background: #0b1428 !important;
-  background-image: linear-gradient(145deg, #0b1428 0%, #111d36 52%, #10172b 100%) !important;
-  background-attachment: scroll !important;
+  background: #0b1428;
 }
 body {
+  min-height: 100vh;
+  margin: 0;
+  position: relative;
+  isolation: isolate;
   color: #edf3ff;
+  background: linear-gradient(180deg, #0b1428 0%, #101b31 66%, #101a30 100%) !important;
+  background-attachment: scroll !important;
 }
-/* 卡片使用清晰的纯色面板，避免透明模糊影响文字阅读 */
-.card, .package-card, .plan-card, .product-card, .glass-card {
-  background: #17243d !important;
-  border: 1px solid #2b3b59 !important;
-  box-shadow: 0 6px 18px rgba(0, 0, 0, .16) !important;
-  -webkit-backdrop-filter: none !important;
-  backdrop-filter: none !important;
+
+/* 下方动态区域：只在页面底部活动，不覆盖上方文字 */
+body::after {
+  content: "";
+  position: fixed;
+  z-index: 0;
+  pointer-events: none;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 30vh;
+  min-height: 170px;
+  max-height: 300px;
+  border-top: 1px solid rgba(107, 164, 255, .18);
+  background:
+    radial-gradient(ellipse at 18% 100%, rgba(34, 211, 238, .26), transparent 54%),
+    radial-gradient(ellipse at 78% 100%, rgba(129, 104, 255, .28), transparent 56%),
+    linear-gradient(110deg, #10284a 0%, #142b50 38%, #20204a 72%, #10284a 100%);
+  background-size: 150% 150%;
+  animation: lowerGlow 18s ease-in-out infinite alternate;
 }
-/* 关闭此前添加的动态伪元素 */
-body::before, body::after {
-  content: none !important;
-  animation: none !important;
-  filter: none !important;
+
+/* 保证文字和商城内容始终位于动态效果上方 */
+body > * {
+  position: relative;
+  z-index: 1;
+}
+
+@keyframes lowerGlow {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 100% 50%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body::after { animation: none; }
 }
