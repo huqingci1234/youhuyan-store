@@ -1,58 +1,90 @@
-/* 尤湖沿商城：清晰文字 + 蓝绿粉柔和流动渐变；不使用风景图或闪烁文字 */
-html {
+/* 尤湖沿商城：全屏柔和渐变 + 半透明毛玻璃卡片 */
+:root {
+  color-scheme: dark;
+}
+html, body {
   min-height: 100%;
-  background: #101a32;
+  margin: 0;
+  background: #10182b !important;
 }
 body {
   min-height: 100vh;
-  margin: 0;
   position: relative;
   isolation: isolate;
-  color: #edf3ff;
-  background: linear-gradient(180deg, #101a32 0%, #111d35 68%, #12233a 100%) !important;
+  color: #f3f6ff;
+  background: transparent !important;
   background-attachment: scroll !important;
+  -webkit-font-smoothing: antialiased;
 }
 
-/* 关闭页面文字和组件原有的闪烁、跳动动画；底部背景动画单独保留 */
-body * {
-  animation: none !important;
-  text-shadow: none !important;
+/* 全屏环境色：蓝紫为主，少量青绿与柔粉，缓慢移动 */
+body::before {
+  content: "";
+  position: fixed;
+  inset: -18%;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 18% 22%, rgba(55, 126, 230, .42), transparent 42%),
+    radial-gradient(ellipse at 82% 24%, rgba(153, 91, 210, .30), transparent 40%),
+    radial-gradient(ellipse at 58% 82%, rgba(38, 184, 160, .22), transparent 43%),
+    radial-gradient(ellipse at 92% 88%, rgba(232, 105, 166, .19), transparent 38%),
+    linear-gradient(135deg, #0c1428 0%, #14213a 48%, #17172f 100%);
+  background-size: 145% 145%;
+  animation: ambientDrift 32s ease-in-out infinite alternate;
 }
 
-/* 纯色渐变动态背景：蓝、绿、粉缓慢流动，不包含山川、水面或图片 */
+/* 轻微柔光，避免底部出现一条突兀的色带 */
 body::after {
   content: "";
   position: fixed;
-  z-index: 0;
+  inset: 0;
+  z-index: -1;
   pointer-events: none;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 32vh;
-  min-height: 190px;
-  max-height: 320px;
-  border-top: 1px solid rgba(170, 205, 255, .14);
-  background:
-    radial-gradient(ellipse at 16% 100%, rgba(40, 150, 255, .48), transparent 58%),
-    radial-gradient(ellipse at 52% 100%, rgba(48, 220, 164, .34), transparent 58%),
-    radial-gradient(ellipse at 88% 100%, rgba(255, 115, 190, .40), transparent 58%),
-    linear-gradient(115deg, #142b50 0%, #153b4b 48%, #38264b 100%);
-  background-size: 180% 180%;
-  animation: colorFlow 24s ease-in-out infinite alternate;
+  background: linear-gradient(180deg, rgba(5, 12, 27, .04), rgba(5, 12, 27, .20));
 }
 
-/* 页面文字和卡片始终清晰显示在动态背景前面 */
+/* 页面内容保持在背景上方 */
 body > * {
   position: relative;
-  z-index: 1;
+  z-index: 0;
 }
 
-@keyframes colorFlow {
-  0% { background-position: 0% 50%; }
-  50% { background-position: 55% 50%; }
-  100% { background-position: 100% 50%; }
+/* 常见内容卡片采用毛玻璃：半透明、细边框、柔和阴影 */
+:is(header, nav, section, article, aside,
+    [class*="card"], [class*="panel"], [class*="package"],
+    [class*="product"], [class*="plan"], [class*="modal"],
+    [class*="dialog"], [class*="box"], [class*="item"]) {
+  -webkit-backdrop-filter: blur(18px) saturate(135%);
+  backdrop-filter: blur(18px) saturate(135%);
+}
+
+/* 卡片本身使用轻薄玻璃质感，不强行改变按钮和表单布局 */
+:is(section, article, aside,
+    [class*="card"], [class*="panel"], [class*="package"],
+    [class*="product"], [class*="plan"], [class*="modal"],
+    [class*="dialog"], [class*="box"], [class*="item"]) {
+  background-color: rgba(225, 235, 255, .075);
+  border: 1px solid rgba(220, 235, 255, .16);
+  box-shadow: 0 12px 34px rgba(0, 0, 0, .16), inset 0 1px 0 rgba(255, 255, 255, .09);
+  border-radius: 18px;
+}
+
+/* 标题和正文清晰稳定，不做闪烁、跳动 */
+body * {
+  text-shadow: none !important;
+  animation: none;
+}
+body::before {
+  animation: ambientDrift 32s ease-in-out infinite alternate;
+}
+
+@keyframes ambientDrift {
+  0% { transform: translate3d(-1.2%, -0.8%, 0) scale(1); }
+  50% { transform: translate3d(1.0%, 0.8%, 0) scale(1.035); }
+  100% { transform: translate3d(-.5%, 1.2%, 0) scale(1.015); }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  body::after { animation: none; }
+  body::before { animation: none; }
 }
