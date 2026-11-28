@@ -55,17 +55,42 @@ body:after{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;opac
 @media(max-width:650px){.wrap{width:min(100% - 24px,560px);padding-top:18px}.top{padding:30px 16px 25px;border-radius:23px;margin-bottom:20px}.panel{padding:19px;border-radius:22px}.section-head{align-items:flex-start;flex-direction:column}.product{padding:18px}.art{height:108px}.trust-chip{font-size:10px}.hero-actions{gap:9px}.hero-btn{min-width:130px;padding:11px 16px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 
-/* Bright anime heroine background carousel */ #scenic-carousel{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;background:#17243a} #scenic-carousel .scene{position:absolute;inset:-2%;opacity:0;background-size:cover;background-position:center 35%;transform:scale(1.035);transition:opacity 1.5s ease,transform 8s ease;will-change:opacity,transform} #scenic-carousel .scene.active{opacity:1;transform:scale(1)} #scenic-carousel:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,10,25,.16),rgba(5,10,25,.29) 55%,rgba(5,10,25,.46)),linear-gradient(90deg,rgba(5,10,25,.10),transparent 55%,rgba(5,10,25,.10))} .wrap{position:relative;z-index:1} @media(prefers-reduced-motion:reduce){#scenic-carousel .scene{transition:none;transform:none}} </style>
+/* CSS-only bright mountain landscape carousel */
+#scenic-carousel{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;background:#8ed5f4}
+#scenic-carousel .scene{position:absolute;inset:0;opacity:0;overflow:hidden;transition:opacity 1.8s ease;isolation:isolate}
+#scenic-carousel .scene.active{opacity:1}
+#scenic-carousel .sky{position:absolute;inset:0;background:linear-gradient(180deg,#58b9ed 0%,#bcecff 48%,#f2f8e9 100%)}
+#scenic-carousel .sun{position:absolute;width:clamp(90px,13vw,170px);height:clamp(90px,13vw,170px);border-radius:50%;right:15%;top:11%;background:radial-gradient(circle,#fffbdc 0%,#fff3b0 48%,#ffe9a000 72%);filter:blur(2px)}
+#scenic-carousel .cloud{position:absolute;width:170px;height:42px;border-radius:50px;background:rgba(255,255,255,.82);filter:blur(2px);top:17%;left:13%;box-shadow:24px -18px 0 4px rgba(255,255,255,.82),65px -5px 0 1px rgba(255,255,255,.78);animation:cloudDrift 38s linear infinite}
+#scenic-carousel .cloud.c2{top:31%;left:58%;transform:scale(.68);opacity:.8;animation-duration:52s;animation-direction:reverse}
+@keyframes cloudDrift{to{translate:90px 0}}
+#scenic-carousel .mountain{position:absolute;left:-8%;width:116%;bottom:17%;height:58%;clip-path:polygon(0 78%,13% 32%,22% 57%,38% 8%,52% 55%,67% 18%,82% 60%,94% 27%,100% 75%,100% 100%,0 100%);background:linear-gradient(145deg,#d4eddb,#6cae9a 58%,#367c72);filter:drop-shadow(0 8px 10px #245d5040)}
+#scenic-carousel .mountain.back{bottom:22%;height:55%;opacity:.72;transform:scaleX(-1);background:linear-gradient(140deg,#e7f5f0,#8bbdb3 55%,#4c8f83)}
+#scenic-carousel .mountain.front{bottom:-5%;height:53%;clip-path:polygon(0 42%,18% 18%,31% 47%,49% 5%,66% 40%,82% 15%,100% 48%,100% 100%,0 100%);background:linear-gradient(160deg,#62a77a,#28765c 68%,#174e47)}
+#scenic-carousel .water{position:absolute;left:0;right:0;bottom:0;height:30%;background:linear-gradient(180deg,#8bd9df,#3b9caa 70%,#216b7c);clip-path:polygon(0 12%,18% 0,38% 13%,57% 4%,77% 14%,100% 2%,100% 100%,0 100%)}
+#scenic-carousel .water:after{content:"";position:absolute;inset:20% 0;background:repeating-linear-gradient(175deg,transparent 0 18px,rgba(255,255,255,.24) 19px 21px,transparent 22px 38px);opacity:.7}
+#scenic-carousel .falls{position:absolute;left:48%;bottom:25%;width:clamp(18px,3vw,42px);height:27%;background:linear-gradient(90deg,#d9ffff,#fff 45%,#a6e6ee);clip-path:polygon(25% 0,78% 0,100% 100%,0 100%);filter:blur(1px);opacity:.9}
+#scenic-carousel .scene:nth-child(2) .sky{background:linear-gradient(180deg,#75c9f1,#e0f5fa 62%,#d8e9dc)}
+#scenic-carousel .scene:nth-child(2) .mountain{background:linear-gradient(145deg,#d6e7e5,#739c9a 55%,#416e70)}
+#scenic-carousel .scene:nth-child(2) .mountain.front{background:linear-gradient(145deg,#6d9e80,#326b55)}
+#scenic-carousel .scene:nth-child(2) .water{background:linear-gradient(180deg,#a4e2e4,#398e9b)}
+#scenic-carousel .scene:nth-child(2) .falls{left:62%;height:35%;bottom:27%}
+#scenic-carousel .scene:nth-child(3) .sky{background:linear-gradient(180deg,#72bce9,#f9d8a5 65%,#f7e9c7)}
+#scenic-carousel .scene:nth-child(3) .sun{background:radial-gradient(circle,#fff6d6,#ffc77b 50%,transparent 72%);top:20%;right:25%}
+#scenic-carousel .scene:nth-child(3) .mountain{background:linear-gradient(145deg,#d5c5a2,#8b9c82 58%,#526f60)}
+#scenic-carousel .scene:nth-child(3) .mountain.front{background:linear-gradient(145deg,#799477,#3f6958)}
+#scenic-carousel .scene:nth-child(3) .water{background:linear-gradient(180deg,#e7c99b,#7aabb0 80%,#467a82)}
+#scenic-carousel:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,35,48,.02),rgba(12,35,48,.13) 65%,rgba(12,35,48,.24))}
+.wrap{position:relative;z-index:1}
+@media(prefers-reduced-motion:reduce){#scenic-carousel .scene{transition:none}}
+</style>
 </head>
 <body>
 
 <div id="scenic-carousel" aria-hidden="true">
-  <div class="scene active" style="background-image:url('assets/heroine-01.jpg')"></div>
-  <div class="scene" style="background-image:url('assets/heroine-02.jpg')"></div>
-  <div class="scene" style="background-image:url('assets/heroine-03.jpg')"></div>
-  <div class="scene" style="background-image:url('assets/heroine-04.jpg')"></div>
-  <div class="scene" style="background-image:url('assets/heroine-05.jpg')"></div>
-  <div class="scene" style="background-image:url('assets/heroine-06.jpg')"></div>
+  <div class="scene active"><div class="sky"></div><div class="sun"></div><div class="cloud"></div><div class="cloud c2"></div><div class="mountain back"></div><div class="mountain"></div><div class="falls"></div><div class="mountain front"></div><div class="water"></div></div>
+  <div class="scene"><div class="sky"></div><div class="sun"></div><div class="cloud"></div><div class="cloud c2"></div><div class="mountain back"></div><div class="mountain"></div><div class="falls"></div><div class="mountain front"></div><div class="water"></div></div>
+  <div class="scene"><div class="sky"></div><div class="sun"></div><div class="cloud"></div><div class="cloud c2"></div><div class="mountain back"></div><div class="mountain"></div><div class="mountain front"></div><div class="water"></div></div>
 </div>
 <div class="orb"></div><div class="orb orb-two"></div>
 <main class="wrap">
