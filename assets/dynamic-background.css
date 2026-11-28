@@ -40,11 +40,11 @@ body::after {
   background-image: none !important;
 }
 
-/* 只有页面下方显示蓝、青绿、粉紫色柔和流动色彩 */
+/* 页面底部蓝、青绿、粉紫色柔和流动色彩 */
 body::before {
   content: "";
   position: fixed;
-  z-index: -1;
+  z-index: 0;
   pointer-events: none;
   left: -8%;
   right: -8%;
@@ -61,7 +61,7 @@ body::before {
   animation: lowerColorFlow 24s ease-in-out infinite alternate !important;
 }
 
-/* 清除旧卡片毛玻璃与复杂装饰，保留内容、按钮和支付功能 */
+/* 内容层在背景之上，清除旧卡片毛玻璃与复杂装饰 */
 main.wrap { position: relative; z-index: 1; }
 main .top, main .panel, main .product, main .contact {
   -webkit-backdrop-filter: none !important;
