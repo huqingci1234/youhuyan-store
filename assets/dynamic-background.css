@@ -1,7 +1,5 @@
-/* 尤湖沿商城：上方清晰内容，下方柔和彩色动态背景；不使用毛玻璃 */
-:root {
-  color-scheme: dark;
-}
+/* 尤湖沿商城：保留原有套餐与支付功能，只替换旧背景视觉 */
+:root { color-scheme: dark; }
 
 html, body {
   min-height: 100%;
@@ -13,60 +11,71 @@ body {
   min-height: 100vh;
   position: relative;
   isolation: isolate;
-  padding-bottom: 76px;
+  padding-bottom: 82px !important;
   box-sizing: border-box;
   color: #f3f6ff;
   background: linear-gradient(180deg, #101a32 0%, #111d35 58%, #14233b 100%) !important;
   -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
 }
 
-/* 只让页面下方出现蓝、青绿、粉紫色柔光，缓慢流动 */
-body::before {
-  content: "";
-  position: fixed;
-  z-index: 0;
-  pointer-events: none;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: clamp(190px, 29vh, 310px);
-  background:
-    radial-gradient(ellipse at 12% 100%, rgba(40, 135, 255, .62), transparent 58%),
-    radial-gradient(ellipse at 48% 100%, rgba(34, 210, 171, .48), transparent 57%),
-    radial-gradient(ellipse at 86% 100%, rgba(236, 105, 190, .48), transparent 58%),
-    linear-gradient(110deg, rgba(19, 49, 91, .95), rgba(20, 73, 79, .92) 48%, rgba(71, 39, 83, .94));
-  background-size: 180% 180%;
-  background-position: 0% 50%;
-  animation: lowerColorFlow 26s ease-in-out infinite alternate;
-}
-
-/* 页面最底部署名；固定在彩色背景区域下沿 */
+/* 彻底停用旧山水轮播、旧光球和网格背景 */
+#scenic-carousel, .orb, .orb-two { display: none !important; }
 body::after {
   content: "尤湖沿科技提供技术与支持  ·  与 ChatGPT 联合提供技术与支持";
   position: fixed;
-  z-index: 2;
+  z-index: 20;
   left: 12px;
   right: 12px;
   bottom: max(12px, env(safe-area-inset-bottom));
   pointer-events: none;
-  color: rgba(255, 255, 255, .94);
+  color: rgba(255,255,255,.96);
   font-size: 12px;
   line-height: 1.6;
-  letter-spacing: .04em;
+  letter-spacing: .025em;
   text-align: center;
-  text-shadow: 0 1px 8px rgba(0, 0, 0, .35);
+  text-shadow: 0 1px 5px rgba(0,0,0,.35);
+  opacity: 1;
+  background: none !important;
+  background-image: none !important;
 }
 
-/* 内容在背景上方，文字稳定清晰；不再套毛玻璃 */
-body > * {
-  position: relative;
-  z-index: 1;
+/* 只有页面下方显示蓝、青绿、粉紫色柔和流动色彩 */
+body::before {
+  content: "";
+  position: fixed;
+  z-index: -1;
+  pointer-events: none;
+  left: -8%;
+  right: -8%;
+  bottom: 0;
+  height: clamp(210px, 32vh, 340px);
+  inset-inline: -8%;
+  background:
+    radial-gradient(ellipse at 12% 100%, rgba(40,135,255,.72), transparent 58%),
+    radial-gradient(ellipse at 48% 100%, rgba(34,210,171,.58), transparent 57%),
+    radial-gradient(ellipse at 86% 100%, rgba(236,105,190,.58), transparent 58%),
+    linear-gradient(110deg, #132f59, #14494f 48%, #472753) !important;
+  background-size: 180% 180% !important;
+  background-position: 0% 50%;
+  animation: lowerColorFlow 24s ease-in-out infinite alternate !important;
 }
 
-body * {
-  text-shadow: none;
-  animation: none;
+/* 清除旧卡片毛玻璃与复杂装饰，保留内容、按钮和支付功能 */
+main.wrap { position: relative; z-index: 1; }
+main .top, main .panel, main .product, main .contact {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  box-shadow: none !important;
+  background: rgba(12,24,46,.28) !important;
+  border-color: rgba(255,255,255,.12) !important;
 }
+main .top::before { display: none !important; }
+
+/* 文字和图标不闪烁、不跳动；仅保留下方背景动画 */
+body * { animation: none !important; }
+body *::before, body *::after { animation: none !important; }
+body::before { animation: lowerColorFlow 24s ease-in-out infinite alternate !important; }
 
 @keyframes lowerColorFlow {
   0% { background-position: 0% 45%; transform: translateX(-1.5%) scale(1); }
@@ -75,10 +84,9 @@ body * {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  body::before { animation: none; }
+  body::before { animation: none !important; }
 }
-
 @media (max-width: 600px) {
-  body { padding-bottom: 82px; }
+  body { padding-bottom: 88px !important; }
   body::after { font-size: 10px; letter-spacing: 0; }
 }
