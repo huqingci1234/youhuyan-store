@@ -54,9 +54,25 @@ body:after{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;opac
 .close{margin-top:8px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);border-radius:999px;color:white;padding:10px 22px;cursor:pointer;font-size:15px}
 @media(max-width:650px){.wrap{width:min(100% - 24px,560px);padding-top:18px}.top{padding:30px 16px 25px;border-radius:23px;margin-bottom:20px}.panel{padding:19px;border-radius:22px}.section-head{align-items:flex-start;flex-direction:column}.product{padding:18px}.art{height:108px}.trust-chip{font-size:10px}.hero-actions{gap:9px}.hero-btn{min-width:130px;padding:11px 16px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+/* Cinematic mountain-and-cloud sea background carousel */
+#scenic-carousel{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;background:#08111f}
+#scenic-carousel .scene{position:absolute;inset:-2%;opacity:0;background-size:cover;background-position:center;transform:scale(1.045);transition:opacity 1.8s ease,transform 9s ease}
+#scenic-carousel .scene.active{opacity:1;transform:scale(1)}
+#scenic-carousel:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,10,25,.48),rgba(5,10,25,.68) 55%,rgba(5,10,25,.82)),linear-gradient(90deg,rgba(5,10,25,.22),transparent 55%,rgba(5,10,25,.2))}
+.wrap{position:relative;z-index:1}
+@media(prefers-reduced-motion:reduce){#scenic-carousel .scene{transition:none;transform:none}}
 </style>
 </head>
 <body>
+
+<div id="scenic-carousel" aria-hidden="true">
+  <div class="scene active" style="background-image:url('https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=2200&q=85')"></div>
+  <div class="scene" style="background-image:url('https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=2200&q=85')"></div>
+  <div class="scene" style="background-image:url('https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=2200&q=85')"></div>
+  <div class="scene" style="background-image:url('https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=2200&q=85')"></div>
+</div>
+
 <div class="orb"></div><div class="orb orb-two"></div>
 <main class="wrap">
 <header class="top"><div class="logo">▶</div><div class="eyebrow">YOUHUYAN · VISION</div><h1>尤湖沿·视界</h1><p class="sub">影音会员优选 · 轻松开启精彩视界</p><p class="hero-copy">套餐信息清晰呈现，购买前可先咨询人工客服，确认适用设备与服务内容。</p><div class="hero-actions"><a class="hero-btn" href="#plans">查看服务套餐 <span>↓</span></a><a class="hero-btn ghost" href="#service">联系人工客服</a></div><div class="trust-row"><span class="trust-chip">✦ 套餐透明</span><span class="trust-chip">✦ 人工协助</span><span class="trust-chip">✦ 手机电脑适配</span></div></header>
@@ -73,4 +89,22 @@ function showQR(type){if(type==='wechatPay'||type==='alipayPay'){const isWx=type
 function hideQR(){document.getElementById('qrModal').classList.remove('show');document.getElementById('qrImage').src=''}
 document.addEventListener('keydown',e=>{if(e.key==='Escape')hideQR()});
 </script>
+
+<script>
+(()=> {
+  const root=document.getElementById('scenic-carousel');
+  if(!root) return;
+  const slides=[...root.querySelectorAll('.scene')];
+  if(slides.length<2) return;
+  const reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(reduce) return;
+  let current=0;
+  window.setInterval(()=>{
+    slides[current].classList.remove('active');
+    current=(current+1)%slides.length;
+    slides[current].classList.add('active');
+  },6500);
+})();
+</script>
+
 </body></html>
