@@ -1,4 +1,4 @@
-/* 尤湖沿商城：保留原有套餐与支付功能，只替换旧背景视觉 */
+/* 尤湖沿商城：纯色彩流动背景 + 柔和扫光；不使用风景图或毛玻璃 */
 :root { color-scheme: dark; }
 
 html, body {
@@ -14,57 +14,90 @@ body {
   padding-bottom: 28px !important;
   box-sizing: border-box;
   color: #f3f6ff;
-  background: linear-gradient(180deg, #101a32 0%, #111d35 58%, #14233b 100%) !important;
+  background: #101a32 !important;
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
 }
 
-/* 停用旧山水轮播、旧光球和网格背景 */
+/* 完全关闭旧风景轮播、模糊光球和网格 */
 #scenic-carousel, .orb, .orb-two { display: none !important; }
+body:has(#scenic-carousel) { background: #101a32 !important; }
 
-/* 不再用伪元素额外生成署名，署名只保留在页面真实 footer */
-body::after { content: none !important; display: none !important; }
-
-/* 页面底部蓝、青绿、粉紫色柔和流动色彩 */
+/* 全屏蓝、青绿、紫、粉多色渐变，缓慢流动 */
 body::before {
   content: "";
   position: fixed;
   z-index: 0;
   pointer-events: none;
-  left: -8%;
-  right: -8%;
-  bottom: 0;
-  height: clamp(210px, 32vh, 340px);
-  inset-inline: -8%;
+  inset: -18%;
   background:
-    radial-gradient(ellipse at 12% 100%, rgba(40,135,255,.72), transparent 58%),
-    radial-gradient(ellipse at 48% 100%, rgba(34,210,171,.58), transparent 57%),
-    radial-gradient(ellipse at 86% 100%, rgba(236,105,190,.58), transparent 58%),
-    linear-gradient(110deg, #132f59, #14494f 48%, #472753) !important;
-  background-size: 180% 180% !important;
-  background-position: 0% 50%;
-  animation: lowerColorFlow 24s ease-in-out infinite alternate !important;
+    radial-gradient(ellipse at 16% 22%, rgba(40,145,255,.88) 0%, transparent 43%),
+    radial-gradient(ellipse at 78% 18%, rgba(37,218,190,.78) 0%, transparent 42%),
+    radial-gradient(ellipse at 82% 78%, rgba(206,91,220,.78) 0%, transparent 45%),
+    radial-gradient(ellipse at 20% 82%, rgba(46,190,208,.72) 0%, transparent 44%),
+    linear-gradient(125deg, #102b58 0%, #12505b 38%, #3b285e 72%, #173d69 100%);
+  background-size: 150% 150%, 160% 160%, 150% 150%, 160% 160%, 200% 200%;
+  background-position: 0% 0%, 100% 0%, 100% 100%, 0% 100%, 0% 50%;
+  animation: colorAurora 22s ease-in-out infinite alternate !important;
 }
 
-/* 内容层在背景之上，清除旧卡片毛玻璃与复杂装饰 */
-main.wrap { position: relative; z-index: 1; }
-main .top, main .panel, main .product, main .contact {
+/* 一道细腻的斜向扫光在彩色背景后方掠过 */
+body::after {
+  content: "";
+  position: fixed;
+  z-index: 0;
+  pointer-events: none;
+  inset: -35% -60%;
+  background: linear-gradient(
+    112deg,
+    transparent 42%,
+    rgba(255,255,255,0) 46%,
+    rgba(255,255,255,.045) 48%,
+    rgba(255,255,255,.20) 49.5%,
+    rgba(174,240,255,.10) 51%,
+    rgba(255,255,255,0) 54%,
+    transparent 58%
+  );
+  transform: translateX(-75%) rotate(-5deg);
+  animation: lightSweep 11s ease-in-out infinite !important;
+}
+
+/* 内容直接显示在彩色背景上，清除模糊玻璃和厚重阴影 */
+main.wrap {
+  position: relative;
+  z-index: 1;
+}
+main .top,
+main .panel,
+main .contact {
   -webkit-backdrop-filter: none !important;
   backdrop-filter: none !important;
   box-shadow: none !important;
-  background: rgba(12,24,46,.28) !important;
-  border-color: rgba(255,255,255,.12) !important;
+  background: transparent !important;
+  border-color: rgba(255,255,255,.16) !important;
+}
+main .top {
+  border-color: transparent !important;
 }
 main .top::before { display: none !important; }
 
-/* 页面真实 footer 在内容末尾显示，文字不闪烁 */
+/* 商品区域使用清晰、稳定的深色底，不做毛玻璃 */
+main .product {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  background: rgba(9,20,43,.76) !important;
+  border-color: rgba(255,255,255,.18) !important;
+  box-shadow: 0 12px 34px rgba(3,10,28,.16) !important;
+}
+
+/* 页面真实 footer 位于内容末尾 */
 main .footer {
   position: relative;
   z-index: 2;
   margin: 28px auto 0 !important;
   padding: 14px 12px max(14px, env(safe-area-inset-bottom));
   text-align: center;
-  color: rgba(255,255,255,.92) !important;
+  color: rgba(255,255,255,.94) !important;
   font-size: 12px;
   line-height: 1.7;
   letter-spacing: .025em;
@@ -72,19 +105,40 @@ main .footer {
   background: transparent !important;
 }
 
-/* 文字和图标不闪烁、不跳动；仅保留下方背景动画 */
-body * { animation: none !important; }
-body *::before, body *::after { animation: none !important; }
-body::before { animation: lowerColorFlow 24s ease-in-out infinite alternate !important; }
+/* 关闭文字、图标自身的闪烁和跳动，只保留背景色流与扫光 */
+main * {
+  animation: none !important;
+}
+main *::before, main *::after {
+  animation: none !important;
+}
+body::before { animation: colorAurora 22s ease-in-out infinite alternate !important; }
+body::after { animation: lightSweep 11s ease-in-out infinite !important; }
 
-@keyframes lowerColorFlow {
-  0% { background-position: 0% 45%; transform: translateX(-1.5%) scale(1); }
-  50% { background-position: 55% 55%; transform: translateX(1%) scale(1.025); }
-  100% { background-position: 100% 48%; transform: translateX(-.5%) scale(1.01); }
+@keyframes colorAurora {
+  0% {
+    background-position: 0% 0%, 100% 0%, 100% 100%, 0% 100%, 0% 50%;
+    transform: translate3d(-1.5%,0,0) scale(1);
+  }
+  50% {
+    background-position: 35% 55%, 65% 25%, 70% 75%, 25% 60%, 55% 45%;
+    transform: translate3d(1%,.5%,0) scale(1.035);
+  }
+  100% {
+    background-position: 70% 30%, 15% 65%, 25% 20%, 80% 35%, 100% 55%;
+    transform: translate3d(-.5%,-.5%,0) scale(1.02);
+  }
+}
+
+@keyframes lightSweep {
+  0%, 12% { transform: translateX(-78%) rotate(-5deg); opacity: 0; }
+  24% { opacity: .9; }
+  58% { transform: translateX(78%) rotate(-5deg); opacity: .45; }
+  72%, 100% { transform: translateX(78%) rotate(-5deg); opacity: 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  body::before { animation: none !important; }
+  body::before, body::after { animation: none !important; }
 }
 @media (max-width: 600px) {
   body { padding-bottom: 20px !important; }
